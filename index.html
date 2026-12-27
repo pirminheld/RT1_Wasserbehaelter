@@ -1,38 +1,21 @@
 <!doctype html>
-<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Füllstandslabor · FTS RT1</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Füllstandslabor · FTS RT1</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css?v=dual1">
 <body><header><a class="brand" href="index.html"><img src="FTS_logo.png" alt="Staatliche Feintechnikschule"><span>REGELUNGSTECHNIK<b>RT1 · Füllstandslabor</b></span></a><div class="actions"><button id="link">QR-Code / Link</button><button id="beam" aria-pressed="false">Beameransicht</button></div></header>
-<main><div class="intro"><div><p class="eyebrow">RT1 · SIGNALFLUSS UND REGELSTRECKEN</p><h1>Wie bleibt der Pegel stabil?</h1></div><div class="actions"><button id="reset">Zurücksetzen</button><button id="play" class="primary">▶ Start</button></div></div>
-<nav><button class="tab active" data-tab="lab">01 · Wasserbehälter</button><button class="tab" data-tab="tasks">02 · Forscheraufträge</button><button class="tab" data-tab="quiz">03 · Lerncheck</button></nav>
+<main><div class="intro"><div><p class="eyebrow">RT1 · SPRUNGVERSUCH IM HANDBETRIEB</p><h1>Gleicher Zulauf, gleicher Pegel?</h1></div></div>
+<nav><button class="tab active" data-tab="lab">01 · Tankvergleich</button><button class="tab" data-tab="tasks">02 · Forscheraufträge</button><button class="tab" data-tab="quiz">03 · Lerncheck</button></nav>
 <section id="lab">
-<div class="bench">
-<article class="card tank"><div class="card-top"><h3>Versuchsstand</h3><span id="status" role="status"></span></div>
-<svg viewBox="0 0 460 352" aria-label="Wasserbehälter mit Zulaufventil, Pegelmessung und Entnahmepumpe" role="img">
-<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#87dcdc"/><stop offset="1" stop-color="#339da9"/></linearGradient><clipPath id="inside"><path d="M92 81H341V298Q341 308 331 308H102Q92 308 92 298Z"/></clipPath></defs>
-<path d="M16 45H170V79 M341 291H446" stroke="#3b5565" stroke-width="19" fill="none" stroke-linejoin="round"/><path d="M16 45H170V79 M341 291H446" stroke="#dbe7eb" stroke-width="13" fill="none" stroke-linejoin="round"/>
-<path id="pipe" d="M16 45H170V79" class="flow"/><path id="outpipe" d="M341 291H446" class="flow"/>
-<g fill="#fff1d9" stroke="#9e5706" stroke-width="2.5"><path d="M75 30L113 60V30L75 60Z"/><path d="M94 45V20M80 20H108"/></g>
-<text x="192" y="34" class="y">Zulaufventil</text><text x="192" y="57" id="inText"/>
-<g clip-path="url(#inside)"><rect x="92" width="249" y="81" height="227" fill="#f1f7f9"/><rect id="level" x="92" width="249" fill="url(#water)"/><path id="jet" stroke="#52b9cd" fill="none"/><path id="surface" fill="none" stroke="#087f7c" stroke-width="3"/></g>
-<path d="M89 81V298Q89 311 102 311H331Q344 311 344 298V81" stroke="#3b5565" stroke-width="6" fill="none"/>
-<g id="ticks"></g><path id="target" stroke="#254fad" stroke-width="2.5" stroke-dasharray="8 5"/><text id="targetLabel" x="355" class="w">Soll</text>
-<rect x="273" y="68" width="48" height="20" rx="4" fill="#173241"/><path id="sensor" stroke="#087f7c" stroke-dasharray="4 4" stroke-width="2"/><text x="335" y="78">Sensor</text>
-<circle cx="397" cy="291" r="20" stroke="#173241" stroke-width="2" fill="white"/><path d="M388 277L414 291L388 305Z" fill="#596b91"/><text x="449" y="334" text-anchor="end">Entnahmepumpe</text><text x="90" y="334">100 l · 1 l je cm</text>
-</svg>
-<div class="metrics"><div><small>Sollwert w</small><strong class="w" id="wm"></strong></div><div><small>Istwert x</small><strong class="x" id="xm"></strong></div><div><small>Abweichung e</small><strong id="em"></strong></div></div>
-</article>
-<article class="card controls"><h3>Betriebsart</h3><div class="switch"><button id="manual">Hand</button><button id="auto">Automatik</button></div>
-<label for="u">Ventilöffnung y <output id="uy"></output></label><input id="u" type="range" min="0" max="100" step="1" value="50">
-<label for="z">Entnahme z <output id="zo"></output></label><input id="z" type="range" min="0" max="10" step=".5" value="5">
-<label for="w">Sollhöhe w <output id="wo"></output></label><input id="w" type="range" min="10" max="90" step="1" value="50">
-<p id="modeHint"></p><button id="step" class="primary">Stellgrößensprung starten</button><p class="hint" id="stepHint"></p></article>
-<article class="card plots"><div class="card-top"><h3>Messverlauf</h3><b id="time"></b></div>
-<div class="legend"><b class="x">━ Isthöhe</b><b class="w">┄ Sollhöhe</b></div><svg id="heightPlot" viewBox="0 0 450 175" role="img" aria-label="Höhe und Sollwert in Zentimetern über der Zeit"></svg>
-<div class="legend"><b class="y">━ Zulauf</b><b style="color:#604591">┄ Entnahme</b></div><svg id="ratePlot" viewBox="0 0 450 175" role="img" aria-label="Zu- und Abfluss in Litern pro Sekunde über der Zeit"></svg>
-<div class="actions"><button id="clear">Kurven leeren</button><button id="csv">Messwerte ↓ CSV</button></div></article></div>
-<details class="card" id="loop"><summary>Signalflussplan einblenden</summary><div class="svg-scroll"><svg viewBox="0 0 1050 200" id="diagram"></svg></div><p id="loopNote"></p></details>
-<details class="card"><summary>Modell und Grenzen</summary><p>Der Behälter hat einen konstanten Querschnitt von 0,1 m². Ein Liter verändert die Höhe um 1 cm. Bei 100 % Öffnung fließen 10 l/s zu. Die Pumpe entnimmt unabhängig vom Wasserstand die eingestellte Menge, solange genügend Wasser vorhanden ist. Bei leerem Behälter ist die Entnahme auf den Zulauf begrenzt. Überschüssiges Wasser läuft bei 100 cm über.</p><p>Im Handbetrieb bleibt die Ventilöffnung vorgegeben. In Automatik arbeitet ein P-Regler mit 50 % Grundöffnung und 5 Prozentpunkten je cm Abweichung. Die Öffnung ist auf 0 bis 100 % begrenzt. Der Sensor arbeitet ideal und ohne Verzögerung.</p></details>
-</section>
-<section id="tasks" hidden><h2>Untersuchen Sie den Behälter zu zweit</h2><p>Eine Person bedient das Ventil, die andere protokolliert. Wechseln Sie nach jedem Versuch. Notieren Sie zuerst Ihre Vorhersage.</p><div id="missions"></div></section>
-<section id="quiz" hidden><h2>Was passiert als Nächstes?</h2><div id="questions"></div><button id="grade" class="primary">Antworten prüfen</button> <button id="again">Neu beginnen</button><p id="score" role="status"></p></section>
+<div class="card bar"><div class="input"><label for="q">Zulauf je Tank <output id="rate"></output></label><input id="q" type="range" min="0" max="10" step=".1" value="5"></div>
+<div class="actions"><button id="step" class="primary">Sprungversuch starten</button><button id="play">Freier Versuch</button><button id="reset">Zurücksetzen</button><select id="speed" aria-label="Zeitfaktor"><option value="1">1× Zeit</option><option value="5" selected>5× Zeit</option><option value="10">10× Zeit</option></select></div></div>
+<p id="note" role="status"></p>
+<div class="bench"><div class="pair" id="pair"></div>
+<article class="card plots"><div class="card-top"><h3>Füllhöhe in cm</h3><b id="time"></b></div>
+<div class="legend"><b class="x">━━ A · Pumpe</b><b class="w">┄┄ B · Bodenöffnung</b></div>
+<svg id="plot" viewBox="0 0 510 300" role="img" aria-label="Füllhöhen und gemeinsamer Zulauf über der Zeit"></svg>
+<div class="actions"><button id="csv">Messwerte ↓ CSV</button><button id="data" aria-expanded="false">Messpunkte anzeigen</button></div></article></div>
+<div id="table" class="card table-wrap" hidden></div>
+<details class="card"><summary>Modell und Grenzen</summary><p>Beide Behälter haben 0,1 m² Querschnitt und fassen 100 l. Ein Liter entspricht 1 cm Höhe. Die gemeinsame Einstellung gilt für jeden Tank einzeln. Beide Sensoren dienen nur der Anzeige. Die Pegel steuern kein Ventil.</p><p>A fördert konstant 5 l/s, solange Wasser vorhanden ist. B hat eine feste Bodenöffnung. Für die Höhe h gilt im Modell Q<sub>ab</sub> = 5 l/s · √(h / 50 cm). Der Abfluss wächst mit der Höhe. Bei 100 cm läuft überschüssiges Wasser über. Die Simulation endet nach 165 s.</p></details>
+<details id="reveal" class="card"><summary>Erst nach der Auswertung öffnen · Streckenarten vergleichen</summary><p><b>A · Ohne Ausgleich (I-Strecke).</b> Ein konstanter Überschuss bewirkt eine Rampe. Bei ausgeglichener Bilanz bleibt die erreichte Höhe bestehen.</p><p><b>B · Mit Ausgleich.</b> Höherer Pegel bedeutet größeren Abfluss. Bei 5,5 l/s liegt das neue Gleichgewicht bei 60,5 cm. Nach der Rückkehr auf 5 l/s nähert sich der Pegel wieder 50 cm. Für kleine Änderungen um einen Arbeitspunkt lässt sich die nichtlineare Strecke durch ein PT₁-Glied annähern.</p></details></section>
+<section id="tasks" hidden><h2>Zwei Behälter, ein Versuch</h2><p>Arbeiten Sie zu zweit. Wechseln Sie an der Pause die Rollen. Beim Tabwechsel hält die Simulation an.</p><div id="missions"></div><button id="back" class="primary">Zum Tankvergleich</button></section><section id="quiz" hidden><h2>Was passiert als Nächstes?</h2><div id="questions"></div><button id="grade" class="primary">Antworten prüfen</button> <button id="again">Neu beginnen</button><p id="score" role="status"></p></section>
 <footer><span>FTS · Regelungstechnik 1 · Füllstandslabor</span><a href="impressum.html">Impressum / Rechtliches</a></footer></main>
-<dialog id="qr"><button id="close">Schließen ×</button><h2>Füllstandslabor öffnen</h2><img src="QR_Code.png" alt="QR-Code zum Füllstandslabor"><a href="https://pirminheld.github.io/RT1_Wasserbehaelter/">pirminheld.github.io/RT1_Wasserbehaelter/</a></dialog><script src="app.js"></script></body></html>
+<dialog id="qr"><button id="close">Schließen ×</button><h2>Füllstandslabor öffnen</h2><img src="QR_Code.png" alt="QR-Code zum Füllstandslabor"><a href="https://pirminheld.github.io/RT1_Wasserbehaelter/">pirminheld.github.io/RT1_Wasserbehaelter/</a></dialog><script src="app.js?v=dual1"></script></body></html>
+
